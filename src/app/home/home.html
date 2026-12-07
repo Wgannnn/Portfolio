@@ -1,0 +1,87 @@
+<div class="page-wrapper">
+  <div class="bento-card">
+    <div class="hero-section">
+      <div class="cutout-top-left">
+        <button
+          type="button"
+          class="badge-square"
+          [class.active]="isMenuOpen()"
+          (click)="toggleMenu($event)"
+          aria-label="Toggle navigation menu"
+          [attr.aria-expanded]="isMenuOpen()"
+        >
+          <img
+            class="menu-trigger-icon"
+            [src]="currentIconUrl()"
+            alt=""
+            aria-hidden="true"
+          />
+        </button>
+
+        @if (isMenuOpen()) {
+          <nav class="nav-dropdown" aria-label="Main navigation">
+            @for (item of navOptions; track item.route) {
+              <a
+                class="nav-item"
+                [routerLink]="item.route"
+                routerLinkActive="is-current"
+                [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+                (click)="closeMenu()"
+              >
+                <span class="nav-icon" aria-hidden="true">
+                  <img [src]="item.iconUrl" alt="" />
+                </span>
+                <span>{{ item.label }}</span>
+              </a>
+            }
+          </nav>
+        }
+      </div>
+
+      <div class="cutout-top-right">
+        <div class="badge-circle"></div>
+      </div>
+
+      <div class="hero-banner"></div>
+
+      <div class="cutout-bottom-center">
+        <div class="center-avatar"></div>
+        <p class="profile-name">Name Surname</p>
+      </div>
+    </div>
+
+    <div class="bottom-grid" [class.loaded]="isLoaded()" [class.skeleton-card]="isLoading()">
+      <div class="col-left">
+        <div class="bio-block">
+          <p class="bio-eyebrow">Designer &amp; Developer</p>
+          <h1 class="bio-name">Building ideas<br />with purpose.</h1>
+          <p class="bio-text">
+            I create thoughtful digital experiences where clean design, intuitive
+            interaction, and purposeful code come together.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-middle featured-projects">
+        <article class="featured-card featured-card-main" [class.loaded]="isLoaded()">
+          <div class="featured-card-content">
+            <span class="featured-eyebrow">Featured work</span>
+            <h2>Digital product<br />experience</h2>
+          </div>
+          <div class="featured-card-art" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </article>
+
+        <article class="featured-card featured-card-secondary" [class.loaded]="isLoaded()">
+          <div class="featured-card-content">
+            <span class="featured-eyebrow">Selected work</span>
+            <h2>Brand &amp;<br />interface</h2>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
